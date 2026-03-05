@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"time"
-	"mylotapp/internal/config"
+	"mylotapp/internal/infra/config"
 
 	_ "github.com/lib/pq"
 )

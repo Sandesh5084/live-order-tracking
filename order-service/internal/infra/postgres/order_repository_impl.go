@@ -4,8 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"github.com/google/uuid"
-	domain "mylotapp/internal/order/model"
-	"mylotapp/internal/order/repository"
+	domain "mylotapp/internal/domain/order/model"
+	"mylotapp/internal/domain/order/repository"
 )
 
 type OrderRepo struct {

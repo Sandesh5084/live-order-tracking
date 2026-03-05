@@ -7,7 +7,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 
-	"mylotapp/internal/order/handler"
+	"mylotapp/internal/handler"
 )
 
 func setupRouter(

@@ -2,7 +2,7 @@ package repository
 
 import (
 	"context"
-	domain "mylotapp/internal/order/model"
+	domain "mylotapp/internal/domain/order/model"
 	"github.com/google/uuid"
 )
 

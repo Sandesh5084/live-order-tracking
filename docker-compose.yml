@@ -31,3 +31,29 @@ services:
       - redisdata:/data
     networks:
       - lot-network
+  order-service:
+    build:
+      context: ./order-service
+    container_name: lot-order-service
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      - PORT=8080
+      - DATABASE_URL=postgres://lot_user:lot_pass@postgres:5432/lot_db?sslmode=disable
+      - REDIS_ADDR=redis:6379
+    ports:
+      - "8080:8080"
+    networks:
+      - lot-network
+
+  notification-service:
+    build:
+      context: ./notification-service
+    container_name: lot-notification-service
+    depends_on:
+      - redis
+    environment:
+      - REDIS_ADDR=redis:6379
+    networks:
+      - lot-network

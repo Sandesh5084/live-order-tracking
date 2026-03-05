@@ -3,11 +3,11 @@ package handler
 import (
 	"encoding/json"
 	"net/http"
-	"mylotapp/internal/order/service"
+	"mylotapp/internal/domain/order/service"
 	"time"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
-	domain "mylotapp/internal/order/model"
+	domain "mylotapp/internal/domain/order/model"
 )
 
 type OrderHandler struct {
@@ -67,12 +67,13 @@ func (h *OrderHandler) UpdateStatus(w http.ResponseWriter, r *http.Request) {
 	id := chi.URLParam(r, "id")
 	statusDelivered := "delivered"
 
-	err := h.service.UpdateStatus(r.Context(), uuid.MustParse(id), statusDelivered)
+	message, err := h.service.UpdateStatus(r.Context(), uuid.MustParse(id), statusDelivered)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 
 	w.WriteHeader(http.StatusNoContent)
+	w.Write([]byte(message))
 }
 
